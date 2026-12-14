@@ -1,0 +1,85 @@
+[
+  {
+    "id": "pdf-processor",
+    "name": "PDF Toolkit",
+    "description": "A privacy-focused PDF toolkit built with Streamlit. Merge, slice, and drop pages from PDFs with all processing done in memory — no files are written to disk.",
+    "functions": [
+      "Merge multiple PDFs into a single document",
+      "Slice arbitrary page ranges from a PDF",
+      "Drop individual pages or ranges with flexible syntax"
+    ],
+    "techStack": [
+      "Python",
+      "Streamlit",
+      "PyPDF"
+    ],
+    "category": "web",
+    "repoUrl": "https://github.com/amitachengode/pdf-processor",
+    "liveUrl": "https://pdfisbeingprocessed.streamlit.app/",
+    "featured": true,
+    "updatedAt": "2026-08-08"
+  },
+  {
+    "id": "study-planner",
+    "name": "Study Planner RAG Assistant",
+    "description": "A personal RAG project that ingests a syllabus PDF, embeds it into a local Chroma database, and answers questions through a Streamlit chat UI using hybrid BM25 and vector retrieval with a Gemini chat model.",
+    "functions": [
+      "PDF ingestion and semantic embedding into ChromaDB",
+      "Hybrid BM25 + vector search for syllabus retrieval",
+      "Gemini-backed answer generation grounded in retrieved context"
+    ],
+    "techStack": [
+      "Python",
+      "ChromaDB",
+      "Streamlit",
+      "Gemini",
+      "sentence-transformers"
+    ],
+    "category": "ai",
+    "repoUrl": "https://github.com/amitachengode/study-planner",
+    "liveUrl": null,
+    "featured": true,
+    "updatedAt": "2026-06-28"
+  },
+  {
+    "id": "notepad",
+    "name": "Notepad",
+    "description": "A lightweight desktop note-taking app built with customtkinter and JSON-backed storage. Supports creating, editing, and deleting notes with configurable theme and typography.",
+    "functions": [
+      "Create, edit, and delete notes with title and body",
+      "Automatic persistence to JSON-backed storage",
+      "Customizable theme, color scheme, and font settings"
+    ],
+    "techStack": [
+      "Python",
+      "CustomTkinter",
+      "JSON"
+    ],
+    "category": "desktop",
+    "repoUrl": "https://github.com/amitachengode/Notepad",
+    "liveUrl": null,
+    "featured": false,
+    "updatedAt": "2026-06-25"
+  },
+  {
+    "id": "weather-app",
+    "name": "Weather App",
+    "description": "A small desktop GUI that shows current local weather using Open-Meteo, with WMO weather-code mapping, time-aware humorous descriptions, and matching images. Refreshes every 10 seconds.",
+    "functions": [
+      "IP-based geolocation and Open-Meteo current conditions",
+      "WMO weather code to human-friendly type mapping",
+      "Time-aware descriptions paired with matching images"
+    ],
+    "techStack": [
+      "Python",
+      "CustomTkinter",
+      "Open-Meteo",
+      "Pillow"
+    ],
+    "category": "desktop",
+    "repoUrl": "https://github.com/amitachengode/weather-app",
+    "liveUrl": null,
+    "featured": false,
+    "updatedAt": "2026-06-24"
+  }
+]
