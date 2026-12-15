@@ -6,6 +6,12 @@ const LINE_1 =
 const LINE_2 =
   'Lately that means applied AI — RAG pipelines, agentic workflows, and desktop tools that solve real problems.'
 
+const LINKS = [
+  { label: 'GitHub', href: 'https://github.com/amitachengode' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amitachengode' },
+  { label: 'Email', href: 'mailto:amitachengode@gmail.com' },
+]
+
 export default function App() {
   return (
     <main className="flex min-h-screen flex-col justify-center bg-primary px-6 py-16 text-fg md:px-12 lg:px-20">
@@ -24,15 +30,26 @@ export default function App() {
             <StreamText text={LINE_1} speed={3} tickMs={22} startDelay={900} />
             <StreamText text={LINE_2} speed={3} tickMs={22} startDelay={1600} />
           </div>
-          <p className="font-mono text-sm text-white/40">
-            <StreamText
-              text="scroll ↓"
-              speed={2}
-              tickMs={30}
-              startDelay={2600}
-              as="span"
-            />
-          </p>
+          <nav aria-label="Social links" className="flex flex-wrap gap-3">
+            {LINKS.map((l, i) => (
+              <a
+                key={l.label}
+                href={l.href}
+                {...(l.href.startsWith('http')
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                className="border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
+              >
+                <StreamText
+                  text={`${l.label} ↗`}
+                  speed={6}
+                  tickMs={18}
+                  startDelay={2400 + i * 250}
+                  as="span"
+                />
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </main>
