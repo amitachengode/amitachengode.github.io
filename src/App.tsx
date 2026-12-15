@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { StreamText } from './components/StreamText'
 import { Projects } from './components/Projects'
+import { Experience } from './components/Experience'
+import { Skills } from './components/Skills'
 
 const NAME = 'Amit A Chengode'
 const EMAIL = 'amitachengode@gmail.com'
@@ -76,6 +78,8 @@ export default function App() {
         </div>
       </section>
       <Projects />
+      <Experience />
+      <Skills />
     </div>
   )
 }
