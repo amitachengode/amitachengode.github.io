@@ -33,11 +33,11 @@ export function Projects() {
           />
         </div>
       ) : (
-        <div className="no-scrollbar -mx-6 mt-8 grid min-h-0 flex-1 auto-cols-[20rem] grid-flow-col grid-rows-2 gap-px overflow-x-auto overflow-y-hidden bg-white/10 px-6 sm:auto-cols-[24rem] md:-mx-12 md:px-12 lg:-mx-20 lg:px-20">
+        <div className="no-scrollbar -mx-6 mt-8 grid min-h-0 flex-1 auto-cols-[20rem] grid-flow-col grid-rows-2 gap-0 overflow-x-auto overflow-y-hidden px-6 sm:auto-cols-[24rem] md:-mx-12 md:px-12 lg:-mx-20 lg:px-20">
             {PROJECTS.map((p, i) => (
               <article
                 key={p.id}
-                className="flex flex-col border border-white/10 bg-secondary p-6"
+                className="flex flex-col border border-white/10 bg-primary p-6"
               >
                 <p className="font-mono text-xs text-white/40">
                   <StreamText
