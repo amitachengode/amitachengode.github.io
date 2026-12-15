@@ -41,7 +41,7 @@ export default function App() {
   return (
     <div className="bg-primary text-fg">
       <section className="flex min-h-screen flex-col justify-center px-6 py-16 md:px-12 lg:px-20">
-        <div className="mx-auto w-full max-w-6xl">
+        <div className="w-full max-w-6xl">
         <h1 className="font-display text-[clamp(3rem,10vw,9rem)] font-bold leading-[0.95] tracking-tight">
           <StreamText
             text={NAME}
