@@ -8,7 +8,7 @@ export function Projects() {
       id="projects"
       className="flex min-h-screen flex-col justify-start bg-secondary px-6 pb-16 pt-28 md:px-12 lg:px-20"
     >
-      <div className="w-full max-w-6xl">
+      <div className="flex min-h-0 w-full max-w-6xl flex-1 flex-col">
         <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <StreamText text="Projects" speed={8} tickMs={20} as="span" />
         </h2>
@@ -32,8 +32,7 @@ export function Projects() {
             />
           </div>
         ) : (
-          <div className="mt-12 overflow-hidden rounded-xl border border-white/10">
-            <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto p-6">
+          <div className="no-scrollbar mt-8 flex min-h-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden p-2">
             {PROJECTS.map((p, i) => (
               <article
                 key={p.id}
@@ -107,7 +106,6 @@ export function Projects() {
                 )}
               </article>
             ))}
-            </div>
           </div>
         )}
       </div>
