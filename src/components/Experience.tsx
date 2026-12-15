@@ -9,17 +9,17 @@ const STATUS_COLOR: Record<string, string> = {
 
 function Row({ e, delay }: { e: ExperienceEntry; delay: number }) {
   return (
-    <div className="grid gap-2 py-6 md:grid-cols-[10rem_1fr_1fr_2fr_auto] md:items-baseline md:gap-6">
-      <p className="font-mono text-sm text-white/40">
+    <div className="grid gap-2 py-6 md:grid-cols-[10rem_1.2fr_1fr_2.5fr_auto] md:items-baseline md:gap-6">
+      <p className="min-w-0 font-mono text-sm text-white/40">
         <StreamText text={e.period} speed={10} tickMs={10} startDelay={delay} as="span" />
       </p>
-      <p className="font-display text-xl font-semibold">
+      <p className="min-w-0 font-display text-xl font-semibold">
         <StreamText text={e.role} speed={6} tickMs={14} startDelay={delay + 100} as="span" />
       </p>
-      <p className="text-white/60">
+      <p className="min-w-0 text-white/60">
         <StreamText text={e.org} speed={6} tickMs={14} startDelay={delay + 200} as="span" />
       </p>
-      <p className="text-sm leading-relaxed text-white/50">
+      <p className="min-w-0 text-sm leading-relaxed text-white/50">
         <StreamText text={e.summary} speed={3} tickMs={18} startDelay={delay + 300} />
       </p>
       {e.status && (
@@ -39,7 +39,7 @@ export function Experience() {
       id="experience"
       className="flex min-h-screen flex-col justify-start bg-primary px-6 pb-16 pt-28 md:px-12 lg:px-20"
     >
-      <div className="w-full max-w-6xl">
+      <div className="w-full">
         <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <StreamText text="Experience" speed={8} tickMs={20} as="span" />
         </h2>
