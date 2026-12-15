@@ -50,8 +50,8 @@ export function Experience() {
           ))}
         </div>
 
-        <h3 className="mt-14 font-mono text-xs uppercase tracking-widest text-white/40">
-          <StreamText text="Academic" speed={12} tickMs={8} startDelay={900} as="span" />
+        <h3 className="mt-14 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <StreamText text="Academic" speed={8} tickMs={20} startDelay={900} as="span" />
         </h3>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {ACADEMIC.map((e, i) => (
