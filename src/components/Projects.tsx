@@ -32,11 +32,11 @@ export function Projects() {
             />
           </div>
         ) : (
-          <div className="no-scrollbar mt-8 flex min-h-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden p-2">
+          <div className="no-scrollbar relative left-1/2 mt-8 flex min-h-0 w-screen -translate-x-1/2 flex-1 snap-x snap-mandatory gap-px overflow-x-auto overflow-y-hidden bg-white/10 px-6 md:px-12 lg:px-20">
             {PROJECTS.map((p, i) => (
               <article
                 key={p.id}
-                className="flex w-[20rem] shrink-0 snap-start flex-col rounded-xl border border-white/10 bg-primary p-6 sm:w-[24rem]"
+                className="flex w-[20rem] shrink-0 snap-start flex-col border border-white/10 bg-secondary p-6 sm:w-[24rem]"
               >
                 <p className="font-mono text-xs text-white/40">
                   <StreamText
