@@ -32,11 +32,12 @@ export function Projects() {
             />
           </div>
         ) : (
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <div className="mt-12 overflow-hidden rounded-xl border border-white/10">
+            <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto p-6">
             {PROJECTS.map((p, i) => (
               <article
                 key={p.id}
-                className="rounded-xl border border-white/10 bg-primary p-6"
+                className="flex w-[20rem] shrink-0 snap-start flex-col rounded-xl border border-white/10 bg-primary p-6 sm:w-[24rem]"
               >
                 <p className="font-mono text-xs text-white/40">
                   <StreamText
@@ -81,7 +82,7 @@ export function Projects() {
                   ))}
                 </div>
                 {(p.repoUrl || p.liveUrl) && (
-                  <div className="mt-5 flex gap-4 font-mono text-sm">
+                  <div className="mt-auto flex gap-4 pt-5 font-mono text-sm">
                     {p.repoUrl && (
                       <a
                         href={p.repoUrl}
@@ -106,6 +107,7 @@ export function Projects() {
                 )}
               </article>
             ))}
+            </div>
           </div>
         )}
       </div>
