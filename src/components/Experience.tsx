@@ -50,7 +50,7 @@ export function Experience() {
           ))}
         </div>
 
-        <h3 className="mt-14 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        <h3 className="mt-14 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <StreamText text="Academic" speed={8} tickMs={20} startDelay={900} as="span" />
         </h3>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
