@@ -5,36 +5,15 @@
   --color-secondary: #2f2f2f;
   --color-fg: #ffffff;
 
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Fira Code", Menlo, monospace;
 }
 
-@keyframes wave-drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.wave {
-  animation: wave-drift linear infinite;
-}
-
-.wave-slow {
-  animation-duration: 26s;
-}
-
-.wave-mid {
-  animation-duration: 18s;
-}
-
-.wave-fast {
-  animation-duration: 12s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wave {
-    animation: none;
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-primary);
+    color: var(--color-fg);
   }
 }
