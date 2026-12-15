@@ -15,6 +15,9 @@ export const EXPERIENCE: ExperienceEntry[] = [
       'TODO: add details — AI/ML and agentic-AI student club.',
     status: 'ACTIVE',
   },
+]
+
+export const ACADEMIC: ExperienceEntry[] = [
   {
     period: '2023 —',
     role: 'B.Tech, Computer Science',
