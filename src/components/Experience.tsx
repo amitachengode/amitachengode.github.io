@@ -1,5 +1,6 @@
 import { ACADEMIC, EXPERIENCE, type ExperienceEntry } from '../data/experience'
 import { StreamText } from './StreamText'
+import { BriefcaseIcon, GradCapIcon } from './icons'
 
 const STATUS_COLOR: Record<string, string> = {
   ACTIVE: 'text-emerald-400',
@@ -40,7 +41,8 @@ export function Experience() {
       className="flex min-h-screen flex-col justify-start bg-primary px-6 pb-16 pt-28 md:px-12 lg:px-20"
     >
       <div className="w-full">
-        <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        <h2 className="flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          <BriefcaseIcon size={34} className="shrink-0" />
           <StreamText text="Experience" speed={8} tickMs={20} as="span" />
         </h2>
 
@@ -50,7 +52,8 @@ export function Experience() {
           ))}
         </div>
 
-        <h3 className="mt-14 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        <h3 className="mt-14 flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          <GradCapIcon size={34} className="shrink-0" />
           <StreamText text="Academic" speed={8} tickMs={20} startDelay={900} as="span" />
         </h3>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">

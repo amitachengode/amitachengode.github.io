@@ -1,6 +1,6 @@
 import { PROJECTS } from '../data/projects'
 import { StreamText } from './StreamText'
-import { ArrowUpRightIcon } from './icons'
+import { ArrowUpRightIcon, CodeIcon } from './icons'
 
 export function Projects() {
   return (
@@ -9,7 +9,8 @@ export function Projects() {
       className="flex min-h-screen flex-col justify-start bg-secondary px-6 pb-16 pt-28 md:px-12 lg:px-20"
     >
       <div className="w-full max-w-6xl">
-        <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        <h2 className="flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          <CodeIcon size={34} className="shrink-0" />
           <StreamText text="Projects" speed={8} tickMs={20} as="span" />
         </h2>
         <p className="mt-3 max-w-xl text-white/60">
