@@ -1,5 +1,6 @@
 import { PROJECTS } from '../data/projects'
 import { StreamText } from './StreamText'
+import { ArrowUpRightIcon } from './icons'
 
 export function Projects() {
   return (
@@ -86,9 +87,9 @@ export function Projects() {
                         href={p.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+                        className="flex items-center gap-1 text-white/70 underline-offset-4 hover:text-white hover:underline"
                       >
-                        source ↗
+                        source <ArrowUpRightIcon size={12} />
                       </a>
                     )}
                     {p.liveUrl && (
@@ -96,9 +97,9 @@ export function Projects() {
                         href={p.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+                        className="flex items-center gap-1 text-white/70 underline-offset-4 hover:text-white hover:underline"
                       >
-                        live ↗
+                        live <ArrowUpRightIcon size={12} />
                       </a>
                     )}
                   </div>

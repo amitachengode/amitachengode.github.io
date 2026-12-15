@@ -3,6 +3,7 @@ import { StreamText } from './components/StreamText'
 import { Projects } from './components/Projects'
 import { Experience } from './components/Experience'
 import { Skills } from './components/Skills'
+import { GitHubIcon, LinkedInIcon, MailIcon, CopyIcon } from './components/icons'
 
 const NAME = 'Amit A Chengode'
 const EMAIL = 'amitachengode@gmail.com'
@@ -12,8 +13,16 @@ const LINE_2 =
   'Lately that means applied AI — RAG pipelines, agentic workflows, and desktop tools that solve real problems.'
 
 const LINKS = [
-  { label: 'GitHub', href: 'https://github.com/amitachengode/' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amit-a-chengode/' },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/amitachengode/',
+    Icon: GitHubIcon,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/amit-a-chengode/',
+    Icon: LinkedInIcon,
+  },
 ]
 
 function CopyEmail() {
@@ -30,9 +39,10 @@ function CopyEmail() {
           window.location.href = `mailto:${EMAIL}`
         }
       }}
-      className="border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
+      className="flex items-center gap-2 border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
     >
-      {copied ? 'Copied ✓' : 'Email'}
+      {copied ? <CopyIcon size={14} /> : <MailIcon size={14} />}
+      {copied ? 'Copied' : 'Email'}
     </button>
   )
 }
@@ -62,15 +72,17 @@ export default function App() {
               href={l.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
+              className="flex items-center gap-2 border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
             >
+              <l.Icon size={15} />
               <StreamText
-                text={`${l.label} ↗`}
+                text={l.label}
                 speed={6}
                 tickMs={18}
                 startDelay={2400 + i * 250}
                 as="span"
               />
+              <span className="text-white/40" aria-hidden="true">↗</span>
             </a>
           ))}
           <CopyEmail />
