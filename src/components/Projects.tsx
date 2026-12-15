@@ -8,7 +8,7 @@ export function Projects() {
       id="projects"
       className="flex min-h-screen flex-col justify-start bg-secondary px-6 pb-16 pt-28 md:px-12 lg:px-20"
     >
-      <div className="flex min-h-0 w-full max-w-6xl flex-1 flex-col">
+      <div className="w-full max-w-6xl">
         <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <StreamText text="Projects" speed={8} tickMs={20} as="span" />
         </h2>
@@ -20,19 +20,20 @@ export function Projects() {
             startDelay={400}
           />
         </p>
+      </div>
 
-        {PROJECTS.length === 0 ? (
-          <div className="mt-12 border border-dashed border-white/20 px-6 py-10 text-center font-mono text-sm text-white/40">
-            <StreamText
-              text="// project details coming soon"
-              speed={6}
-              tickMs={16}
-              startDelay={800}
-              as="span"
-            />
-          </div>
-        ) : (
-          <div className="no-scrollbar relative left-1/2 mt-8 flex min-h-0 w-screen -translate-x-1/2 flex-1 snap-x snap-mandatory gap-px overflow-x-auto overflow-y-hidden bg-white/10 px-6 md:px-12 lg:px-20">
+      {PROJECTS.length === 0 ? (
+        <div className="mt-12 border border-dashed border-white/20 px-6 py-10 text-center font-mono text-sm text-white/40">
+          <StreamText
+            text="// project details coming soon"
+            speed={6}
+            tickMs={16}
+            startDelay={800}
+            as="span"
+          />
+        </div>
+      ) : (
+        <div className="no-scrollbar -mx-6 mt-8 flex min-h-0 flex-1 snap-x snap-mandatory gap-px overflow-x-auto overflow-y-hidden bg-white/10 px-6 md:-mx-12 md:px-12 lg:-mx-20 lg:px-20">
             {PROJECTS.map((p, i) => (
               <article
                 key={p.id}
@@ -106,9 +107,8 @@ export function Projects() {
                 )}
               </article>
             ))}
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   )
 }
