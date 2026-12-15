@@ -1,7 +1,7 @@
 const WAVES = [
-  { className: 'wave-slow', opacity: 0.05, y: 120 },
-  { className: 'wave-mid', opacity: 0.08, y: 200 },
-  { className: 'wave-fast', opacity: 0.12, y: 300 },
+  { className: 'wave-slow', gradient: 'wave-grad-1', y: 120 },
+  { className: 'wave-mid', gradient: 'wave-grad-2', y: 200 },
+  { className: 'wave-fast', gradient: 'wave-grad-3', y: 300 },
 ]
 
 function WaveBackground() {
@@ -13,12 +13,26 @@ function WaveBackground() {
         preserveAspectRatio="none"
         fill="none"
       >
-        {WAVES.map(({ className, opacity, y }) => (
-          <g key={className} className={`wave ${className}`} opacity={opacity}>
+        <defs>
+          <linearGradient id="wave-grad-1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="wave-grad-2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="wave-grad-3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {WAVES.map(({ className, gradient, y }) => (
+          <g key={className} className={`wave ${className}`}>
             <path
               d="M0 200 Q 180 120 360 200 T 720 200 T 1080 200 T 1440 200 T 1800 200 T 2160 200 T 2520 200 T 2880 200 V400 H0 Z"
               transform={`translate(0 ${y - 200})`}
-              fill="white"
+              fill={`url(#${gradient})`}
             />
           </g>
         ))}
