@@ -70,6 +70,8 @@ for (const repo of repos) {
     liveUrl: repo.homepageUrl || null,
     featured: prev?.featured ?? false,
     updatedAt: repo.pushedAt?.slice(0, 10) ?? prev?.updatedAt ?? '',
+    status: prev?.status,
+    notes: prev?.notes,
   })
 }
 

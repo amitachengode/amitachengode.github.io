@@ -17,7 +17,13 @@
     "repoUrl": "https://github.com/amitachengode/pdf-processor",
     "liveUrl": "https://pdfisbeingprocessed.streamlit.app/",
     "featured": true,
-    "updatedAt": "2026-08-08"
+    "updatedAt": "2026-08-08",
+    "status": "LIVE",
+    "notes": [
+      "Single-page Streamlit app; all PDF ops run in memory via PyPDF.",
+      "Three tools share one upload pipeline: merge, page-range slice, page drop.",
+      "Deployed publicly on Streamlit Community Cloud; no local file persistence."
+    ]
   },
   {
     "id": "study-planner",
@@ -39,7 +45,13 @@
     "repoUrl": "https://github.com/amitachengode/study-planner",
     "liveUrl": null,
     "featured": true,
-    "updatedAt": "2026-06-28"
+    "updatedAt": "2026-06-28",
+    "status": "SHIPPED",
+    "notes": [
+      "Architecture: Streamlit UI -> ingest.py chunks syllabus PDF -> ChromaDB vector store.",
+      "Retrieval is hybrid: BM25 keyword search fused with semantic vector search.",
+      "Generation: Gemini chat model grounded only in retrieved syllabus context."
+    ]
   },
   {
     "id": "notepad",
@@ -59,7 +71,11 @@
     "repoUrl": "https://github.com/amitachengode/Notepad",
     "liveUrl": null,
     "featured": false,
-    "updatedAt": "2026-06-25"
+    "updatedAt": "2026-06-25",
+    "status": "SHIPPED",
+    "notes": [
+      "CustomTkinter desktop app with JSON-backed storage under assets/."
+    ]
   },
   {
     "id": "weather-app",
@@ -80,6 +96,11 @@
     "repoUrl": "https://github.com/amitachengode/weather-app",
     "liveUrl": null,
     "featured": false,
-    "updatedAt": "2026-06-24"
+    "updatedAt": "2026-06-24",
+    "status": "SHIPPED",
+    "notes": [
+      "CustomTkinter GUI polling Open-Meteo every 10s.",
+      "WMO weather codes mapped to friendly labels plus time-aware descriptions."
+    ]
   }
 ]
