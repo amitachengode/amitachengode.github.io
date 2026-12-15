@@ -7,3 +7,34 @@
 
   --font-mono: "JetBrains Mono", ui-monospace, "Fira Code", Menlo, monospace;
 }
+
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wave {
+  animation: wave-drift linear infinite;
+}
+
+.wave-slow {
+  animation-duration: 26s;
+}
+
+.wave-mid {
+  animation-duration: 18s;
+}
+
+.wave-fast {
+  animation-duration: 12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}
