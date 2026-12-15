@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StreamText } from './components/StreamText'
+import { Text } from './components/Text'
 import { Projects } from './components/Projects'
 import { Experience } from './components/Experience'
 import { Skills } from './components/Skills'
@@ -53,17 +53,17 @@ export default function App() {
       <section className="flex min-h-screen flex-col justify-center px-6 py-16 md:px-12 lg:px-20">
         <div className="w-full max-w-6xl">
         <h1 className="font-display text-[clamp(3rem,10vw,9rem)] font-bold leading-[0.95] tracking-tight">
-          <StreamText
+          <Text
             text={NAME}
-            speed={10}
-            tickMs={20}
+
+
 
             as="span"
           />
         </h1>
         <div className="mt-10 max-w-2xl space-y-4 text-lg leading-relaxed text-white/70">
-          <StreamText text={LINE_1} speed={3} tickMs={22} />
-          <StreamText text={LINE_2} speed={3} tickMs={22} />
+          <Text text={LINE_1} />
+          <Text text={LINE_2} />
         </div>
         <nav aria-label="Social links" className="mt-10 flex flex-wrap gap-3">
           {LINKS.map((l) => (
@@ -75,10 +75,10 @@ export default function App() {
               className="flex items-center gap-2 border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
             >
               <l.Icon size={15} />
-              <StreamText
+              <Text
                 text={l.label}
-                speed={6}
-                tickMs={18}
+
+
 
                 as="span"
               />

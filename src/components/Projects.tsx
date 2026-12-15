@@ -1,5 +1,5 @@
 import { PROJECTS } from '../data/projects'
-import { StreamText } from './StreamText'
+import { Text } from './Text'
 import { ArrowUpRightIcon, CodeIcon } from './icons'
 
 export function Projects() {
@@ -11,13 +11,13 @@ export function Projects() {
       <div className="w-full max-w-6xl">
         <h2 className="flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <CodeIcon size={34} className="shrink-0" />
-          <StreamText text="Projects" speed={8} tickMs={20} as="span" />
+          <Text text="Projects" as="span" />
         </h2>
         <p className="mt-3 max-w-xl text-white/60">
-          <StreamText
+          <Text
             text="Things I've explored and built."
-            speed={4}
-            tickMs={20}
+
+
 
           />
         </p>
@@ -25,10 +25,10 @@ export function Projects() {
 
       {PROJECTS.length === 0 ? (
         <div className="mt-12 border border-dashed border-white/20 px-6 py-10 text-center font-mono text-sm text-white/40">
-          <StreamText
+          <Text
             text="// project details coming soon"
-            speed={6}
-            tickMs={16}
+
+
 
             as="span"
           />
@@ -41,28 +41,28 @@ export function Projects() {
                 className="flex flex-col border border-white/10 bg-primary p-6"
               >
                 <p className="font-mono text-xs text-white/40">
-                  <StreamText
+                  <Text
                     text={String(i + 1).padStart(2, '0')}
-                    speed={10}
-                    tickMs={10}
+
+
 
                     as="span"
                   />
                 </p>
                 <h3 className="mt-3 font-display text-2xl font-semibold">
-                  <StreamText
+                  <Text
                     text={p.name}
-                    speed={6}
-                    tickMs={14}
+
+
 
                     as="span"
                   />
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/60">
-                  <StreamText
+                  <Text
                     text={p.description}
-                    speed={3}
-                    tickMs={18}
+
+
 
                   />
                 </p>
@@ -72,10 +72,10 @@ export function Projects() {
                       key={t}
                       className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-xs text-white/60"
                     >
-                      <StreamText
+                      <Text
                         text={t}
-                        speed={12}
-                        tickMs={8}
+
+
 
                         as="span"
                       />

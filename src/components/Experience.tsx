@@ -1,5 +1,5 @@
 import { ACADEMIC, EXPERIENCE, type ExperienceEntry } from '../data/experience'
-import { StreamText } from './StreamText'
+import { Text } from './Text'
 import { BriefcaseIcon, GradCapIcon } from './icons'
 
 const STATUS_COLOR: Record<string, string> = {
@@ -12,22 +12,22 @@ function Row({ e }: { e: ExperienceEntry }) {
   return (
     <div className="grid gap-2 py-6 md:grid-cols-[10rem_1.2fr_1fr_2.5fr_auto] md:items-baseline md:gap-6">
       <p className="min-w-0 font-mono text-sm text-white/40">
-        <StreamText text={e.period} speed={10} tickMs={10} as="span" />
+        <Text text={e.period} as="span" />
       </p>
       <p className="min-w-0 font-display text-xl font-semibold">
-        <StreamText text={e.role} speed={6} tickMs={14} as="span" />
+        <Text text={e.role} as="span" />
       </p>
       <p className="min-w-0 text-white/60">
-        <StreamText text={e.org} speed={6} tickMs={14} as="span" />
+        <Text text={e.org} as="span" />
       </p>
       <p className="min-w-0 text-sm leading-relaxed text-white/50">
-        <StreamText text={e.summary} speed={3} tickMs={18} />
+        <Text text={e.summary} />
       </p>
       {e.status && (
         <span
           className={`font-mono text-xs uppercase tracking-wider ${STATUS_COLOR[e.status] ?? 'text-white/40'}`}
         >
-          <StreamText text={e.status} speed={12} tickMs={8} as="span" />
+          <Text text={e.status} as="span" />
         </span>
       )}
     </div>
@@ -43,7 +43,7 @@ export function Experience() {
       <div className="w-full">
         <h2 className="flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <BriefcaseIcon size={34} className="shrink-0" />
-          <StreamText text="Experience" speed={8} tickMs={20} as="span" />
+          <Text text="Experience" as="span" />
         </h2>
 
         <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
@@ -54,7 +54,7 @@ export function Experience() {
 
         <h3 className="mt-14 flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <GradCapIcon size={34} className="shrink-0" />
-          <StreamText text="Academic" speed={8} tickMs={20} as="span" />
+          <Text text="Academic" as="span" />
         </h3>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {ACADEMIC.map((e, i) => (

@@ -1,12 +1,12 @@
 # Amit A Chengode — Portfolio
 
-Personal portfolio website for [amitachengode](https://github.com/amitachengode), built as a scroll-driven, streaming-text experience.
+Personal portfolio website for [amitachengode](https://github.com/amitachengode) — a clean, scroll-driven single-page experience.
 
 **Live:** https://amitachengode.github.io
 
 ## About
 
-A CSE student's portfolio focused on applied AI and building. The page reads like a live session — every label, name, and description types itself out character by character in a strict top-to-bottom sequence as you scroll.
+A CSE student's portfolio focused on applied AI and building. Minimal dark design with a strict layout: a full-screen hero followed by edge-to-edge sections, all content left-aligned.
 
 ## Sections
 
@@ -20,25 +20,20 @@ A CSE student's portfolio focused on applied AI and building. The page reads lik
 - **Vite + React 18 + TypeScript**
 - **Tailwind CSS v4** via `@tailwindcss/vite` — design tokens in `src/index.css` (`--color-primary` `#1f1f1f`, `--color-secondary` `#2f2f2f`, `--color-fg` `#ffffff`)
 - **Google Fonts** — Space Grotesk (display), Inter (body), JetBrains Mono
-- No UI libraries; all icons are inline SVGs
-
-## Streaming Engine
-
-`src/components/StreamText.tsx` renders text one character per tick with a blinking `█` cursor. All blocks share a global FIFO queue (`src/streamQueue.ts`) so each one starts only after the previous finishes. It reserves layout height (no CLS), exposes full text to screen readers via `sr-only`, falls back to `<noscript>`, and renders instantly under `prefers-reduced-motion`.
+- No UI libraries; all icons are inline SVGs in `src/components/icons.tsx`
 
 ## Project Structure
 
 ```
 src/
-  App.tsx                  # page composition
-  streamQueue.ts           # global streaming queue
+  App.tsx                  # page composition + hero content
   index.css                # Tailwind v4 + @theme tokens
   data/
     projects.ts            # project cards data
     experience.ts          # experience + academic entries
     skills.ts              # language groups
   components/
-    StreamText.tsx         # character-streaming text
+    Text.tsx               # semantic text renderer used across sections
     Projects.tsx           # horizontal scrollable project grid
     Experience.tsx         # experience/academic log rows
     Skills.tsx             # language groups grid
