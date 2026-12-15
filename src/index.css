@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #1f1f1f;
-  --color-panel: #2f2f2f;
+  --color-primary: #1f1f1f;
+  --color-secondary: #2f2f2f;
   --color-fg: #ffffff;
 
   --font-mono: "JetBrains Mono", ui-monospace, "Fira Code", Menlo, monospace;
