@@ -11,7 +11,7 @@ export function Skills() {
       <div className="w-full max-w-6xl">
         <h2 className="flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <WrenchIcon size={34} className="shrink-0" />
-          <StreamText text="Skills & Tools" speed={8} tickMs={20} as="span" />
+          <StreamText text="Languages" speed={8} tickMs={20} as="span" />
         </h2>
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2">
           {SKILL_GROUPS.map((group, gi) => (
@@ -41,14 +41,16 @@ export function Skills() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm leading-relaxed text-white/40">
-                <StreamText
-                  text={group.secondary.join(' · ')}
-                  speed={5}
-                  tickMs={14}
-                  startDelay={gi * 200 + 300}
-                />
-              </p>
+              {group.secondary.length > 0 && (
+                <p className="mt-4 text-sm leading-relaxed text-white/40">
+                  <StreamText
+                    text={group.secondary.join(' · ')}
+                    speed={5}
+                    tickMs={14}
+                    startDelay={gi * 200 + 300}
+                  />
+                </p>
+              )}
             </div>
           ))}
         </div>
