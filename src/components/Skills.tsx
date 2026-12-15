@@ -14,7 +14,7 @@ export function Skills() {
           <StreamText text="Languages" speed={8} tickMs={20} as="span" />
         </h2>
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2">
-          {SKILL_GROUPS.map((group, gi) => (
+          {SKILL_GROUPS.map((group) => (
             <div
               key={group.title}
               className={`bg-secondary p-6 ${SKILL_GROUPS.length === 1 ? 'sm:col-span-2' : ''}`}
@@ -24,18 +24,18 @@ export function Skills() {
                   text={group.title}
                   speed={12}
                   tickMs={8}
-                  startDelay={gi * 200}
+
                   as="span"
                 />
               </h3>
               <ul className="mt-4 space-y-2">
-                {group.primary.map((t, i) => (
+                {group.primary.map((t) => (
                   <li key={t} className="text-base font-medium text-white">
                     <StreamText
                       text={t}
                       speed={8}
                       tickMs={12}
-                      startDelay={gi * 200 + 100 + i * 60}
+
                       as="span"
                     />
                   </li>
@@ -47,7 +47,7 @@ export function Skills() {
                     text={group.secondary.join(' · ')}
                     speed={5}
                     tickMs={14}
-                    startDelay={gi * 200 + 300}
+
                   />
                 </p>
               )}

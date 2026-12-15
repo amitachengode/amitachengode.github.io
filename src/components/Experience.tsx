@@ -8,26 +8,26 @@ const STATUS_COLOR: Record<string, string> = {
   COMPLETED: 'text-white/40',
 }
 
-function Row({ e, delay }: { e: ExperienceEntry; delay: number }) {
+function Row({ e }: { e: ExperienceEntry }) {
   return (
     <div className="grid gap-2 py-6 md:grid-cols-[10rem_1.2fr_1fr_2.5fr_auto] md:items-baseline md:gap-6">
       <p className="min-w-0 font-mono text-sm text-white/40">
-        <StreamText text={e.period} speed={10} tickMs={10} startDelay={delay} as="span" />
+        <StreamText text={e.period} speed={10} tickMs={10} as="span" />
       </p>
       <p className="min-w-0 font-display text-xl font-semibold">
-        <StreamText text={e.role} speed={6} tickMs={14} startDelay={delay + 100} as="span" />
+        <StreamText text={e.role} speed={6} tickMs={14} as="span" />
       </p>
       <p className="min-w-0 text-white/60">
-        <StreamText text={e.org} speed={6} tickMs={14} startDelay={delay + 200} as="span" />
+        <StreamText text={e.org} speed={6} tickMs={14} as="span" />
       </p>
       <p className="min-w-0 text-sm leading-relaxed text-white/50">
-        <StreamText text={e.summary} speed={3} tickMs={18} startDelay={delay + 300} />
+        <StreamText text={e.summary} speed={3} tickMs={18} />
       </p>
       {e.status && (
         <span
           className={`font-mono text-xs uppercase tracking-wider ${STATUS_COLOR[e.status] ?? 'text-white/40'}`}
         >
-          <StreamText text={e.status} speed={12} tickMs={8} startDelay={delay + 400} as="span" />
+          <StreamText text={e.status} speed={12} tickMs={8} as="span" />
         </span>
       )}
     </div>
@@ -48,17 +48,17 @@ export function Experience() {
 
         <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
           {EXPERIENCE.map((e, i) => (
-            <Row key={i} e={e} delay={400 + i * 300} />
+            <Row key={i} e={e} />
           ))}
         </div>
 
         <h3 className="mt-14 flex items-center gap-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <GradCapIcon size={34} className="shrink-0" />
-          <StreamText text="Academic" speed={8} tickMs={20} startDelay={900} as="span" />
+          <StreamText text="Academic" speed={8} tickMs={20} as="span" />
         </h3>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {ACADEMIC.map((e, i) => (
-            <Row key={i} e={e} delay={1100 + i * 300} />
+            <Row key={i} e={e} />
           ))}
         </div>
       </div>

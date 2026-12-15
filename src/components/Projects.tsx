@@ -18,7 +18,7 @@ export function Projects() {
             text="Things I've explored and built."
             speed={4}
             tickMs={20}
-            startDelay={400}
+
           />
         </p>
       </div>
@@ -29,7 +29,7 @@ export function Projects() {
             text="// project details coming soon"
             speed={6}
             tickMs={16}
-            startDelay={800}
+
             as="span"
           />
         </div>
@@ -45,7 +45,7 @@ export function Projects() {
                     text={String(i + 1).padStart(2, '0')}
                     speed={10}
                     tickMs={10}
-                    startDelay={i * 200}
+
                     as="span"
                   />
                 </p>
@@ -54,7 +54,7 @@ export function Projects() {
                     text={p.name}
                     speed={6}
                     tickMs={14}
-                    startDelay={i * 200 + 100}
+
                     as="span"
                   />
                 </h3>
@@ -63,11 +63,11 @@ export function Projects() {
                     text={p.description}
                     speed={3}
                     tickMs={18}
-                    startDelay={i * 200 + 200}
+
                   />
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {p.techStack.map((t, j) => (
+                  {p.techStack.map((t) => (
                     <span
                       key={t}
                       className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-xs text-white/60"
@@ -76,7 +76,7 @@ export function Projects() {
                         text={t}
                         speed={12}
                         tickMs={8}
-                        startDelay={i * 200 + 300 + j * 80}
+
                         as="span"
                       />
                     </span>

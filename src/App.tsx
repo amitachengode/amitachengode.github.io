@@ -57,16 +57,16 @@ export default function App() {
             text={NAME}
             speed={10}
             tickMs={20}
-            startDelay={200}
+
             as="span"
           />
         </h1>
         <div className="mt-10 max-w-2xl space-y-4 text-lg leading-relaxed text-white/70">
-          <StreamText text={LINE_1} speed={3} tickMs={22} startDelay={900} />
-          <StreamText text={LINE_2} speed={3} tickMs={22} startDelay={1600} />
+          <StreamText text={LINE_1} speed={3} tickMs={22} />
+          <StreamText text={LINE_2} speed={3} tickMs={22} />
         </div>
         <nav aria-label="Social links" className="mt-10 flex flex-wrap gap-3">
-          {LINKS.map((l, i) => (
+          {LINKS.map((l) => (
             <a
               key={l.label}
               href={l.href}
@@ -79,7 +79,7 @@ export default function App() {
                 text={l.label}
                 speed={6}
                 tickMs={18}
-                startDelay={2400 + i * 250}
+
                 as="span"
               />
               <span className="text-white/40" aria-hidden="true">↗</span>
