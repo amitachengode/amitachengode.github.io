@@ -1,16 +1,38 @@
+import { useState } from 'react'
 import { StreamText } from './components/StreamText'
 
 const NAME = 'Amit A Chengode'
+const EMAIL = 'amitachengode@gmail.com'
 const LINE_1 =
   "I'm a Computer Science student who spends most of my time exploring and building."
 const LINE_2 =
   'Lately that means applied AI — RAG pipelines, agentic workflows, and desktop tools that solve real problems.'
 
 const LINKS = [
-  { label: 'GitHub', href: 'https://github.com/amitachengode' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amitachengode' },
-  { label: 'Email', href: 'mailto:amitachengode@gmail.com' },
+  { label: 'GitHub', href: 'https://github.com/amitachengode/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amit-a-chengode/' },
 ]
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(EMAIL)
+          setCopied(true)
+          setTimeout(() => setCopied(false), 1600)
+        } catch {
+          window.location.href = `mailto:${EMAIL}`
+        }
+      }}
+      className="border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
+    >
+      {copied ? 'Copied ✓' : 'Email'}
+    </button>
+  )
+}
 
 export default function App() {
   return (
@@ -25,32 +47,30 @@ export default function App() {
             as="span"
           />
         </h1>
-        <div className="mt-10 grid gap-6 text-lg leading-relaxed text-white/70 md:grid-cols-[1fr_auto] md:items-end">
-          <div className="max-w-2xl space-y-4">
-            <StreamText text={LINE_1} speed={3} tickMs={22} startDelay={900} />
-            <StreamText text={LINE_2} speed={3} tickMs={22} startDelay={1600} />
-          </div>
-          <nav aria-label="Social links" className="flex flex-wrap gap-3">
-            {LINKS.map((l, i) => (
-              <a
-                key={l.label}
-                href={l.href}
-                {...(l.href.startsWith('http')
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-                className="border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
-              >
-                <StreamText
-                  text={`${l.label} ↗`}
-                  speed={6}
-                  tickMs={18}
-                  startDelay={2400 + i * 250}
-                  as="span"
-                />
-              </a>
-            ))}
-          </nav>
+        <div className="mt-10 max-w-2xl space-y-4 text-lg leading-relaxed text-white/70">
+          <StreamText text={LINE_1} speed={3} tickMs={22} startDelay={900} />
+          <StreamText text={LINE_2} speed={3} tickMs={22} startDelay={1600} />
         </div>
+        <nav aria-label="Social links" className="mt-10 flex flex-wrap gap-3">
+          {LINKS.map((l, i) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-white/20 px-4 py-2 font-mono text-sm text-white/80 transition-colors hover:border-white hover:bg-secondary hover:text-white"
+            >
+              <StreamText
+                text={`${l.label} ↗`}
+                speed={6}
+                tickMs={18}
+                startDelay={2400 + i * 250}
+                as="span"
+              />
+            </a>
+          ))}
+          <CopyEmail />
+        </nav>
       </div>
     </main>
   )
