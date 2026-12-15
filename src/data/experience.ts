@@ -8,21 +8,21 @@ export interface ExperienceEntry {
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    period: '2023 —',
-    role: 'Co-founder',
+    period: '2026',
+    role: 'Content Lead',
     org: 'NeuraCET',
-    summary:
-      'TODO: add details — AI/ML and agentic-AI student club.',
+    summary: 'Content Lead at Applied AI/ML club',
     status: 'ACTIVE',
   },
 ]
 
 export const ACADEMIC: ExperienceEntry[] = [
   {
-    period: '2023 —',
-    role: 'B.Tech, Computer Science',
-    org: 'TODO: institution',
-    summary: 'TODO: add education details.',
+    period: '2025',
+    role: 'CSE (B Tech)',
+    org: 'College of Engineering Trivandrum',
+    summary:
+      'Pursuing B.Tech in Computer Science and Engineering with a focus on applied AI and machine learning systems.',
     status: 'ACTIVE',
   },
 ]
