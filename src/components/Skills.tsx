@@ -7,7 +7,7 @@ export function Skills() {
       id="skills"
       className="flex min-h-screen flex-col justify-start bg-secondary px-6 pb-16 pt-28 md:px-12 lg:px-20"
     >
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="w-full max-w-6xl">
         <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           <StreamText text="Skills & Tools" speed={8} tickMs={20} as="span" />
         </h2>
