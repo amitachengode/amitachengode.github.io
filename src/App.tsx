@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { StreamText } from './components/StreamText'
+import { Projects } from './components/Projects'
 
 const NAME = 'Amit A Chengode'
 const EMAIL = 'amitachengode@gmail.com'
@@ -36,8 +37,9 @@ function CopyEmail() {
 
 export default function App() {
   return (
-    <main className="flex min-h-screen flex-col justify-center bg-primary px-6 py-16 text-fg md:px-12 lg:px-20">
-      <div className="w-full">
+    <div className="bg-primary text-fg">
+      <section className="flex min-h-screen flex-col justify-center px-6 py-16 md:px-12 lg:px-20">
+        <div className="mx-auto w-full max-w-6xl">
         <h1 className="font-display text-[clamp(3rem,10vw,9rem)] font-bold leading-[0.95] tracking-tight">
           <StreamText
             text={NAME}
@@ -71,7 +73,10 @@ export default function App() {
           ))}
           <CopyEmail />
         </nav>
-      </div>
-    </main>
+        </div>
+      </section>
+      <Projects />
+    </div>
   )
 }
+
