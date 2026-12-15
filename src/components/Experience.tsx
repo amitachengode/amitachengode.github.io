@@ -7,7 +7,7 @@ const STATUS_COLOR: Record<string, string> = {
   COMPLETED: 'text-white/40',
 }
 
-function Row({ e, i, delay }: { e: ExperienceEntry; i: number; delay: number }) {
+function Row({ e, delay }: { e: ExperienceEntry; delay: number }) {
   return (
     <div className="grid gap-2 py-6 md:grid-cols-[10rem_1fr_1fr_2fr_auto] md:items-baseline md:gap-6">
       <p className="font-mono text-sm text-white/40">
@@ -46,7 +46,7 @@ export function Experience() {
 
         <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
           {EXPERIENCE.map((e, i) => (
-            <Row key={i} e={e} i={i} delay={400 + i * 300} />
+            <Row key={i} e={e} delay={400 + i * 300} />
           ))}
         </div>
 
@@ -55,7 +55,7 @@ export function Experience() {
         </h3>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {ACADEMIC.map((e, i) => (
-            <Row key={i} e={e} i={i} delay={1100 + i * 300} />
+            <Row key={i} e={e} delay={1100 + i * 300} />
           ))}
         </div>
       </div>
